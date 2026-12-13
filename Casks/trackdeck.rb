@@ -1,23 +1,23 @@
 cask "trackdeck" do
-  version "1.3.5"
+  version "1.3.6"
 
   # The Apple Silicon build needs macOS 15. Intel Macs, and Apple Silicon Macs
   # on older macOS (under Rosetta 2), get the Intel build for macOS 12 and newer.
   on_sonoma :or_older do
-    sha256 "49cb048afabee7f451bd5be2196bcf0143569f4f7821f1b83c049d40c4c31607"
+    sha256 "e0cc3a2aa0244e988afa6cda0ee63e8ee2ccf6904daa2154bfe36f68b4d13890"
 
     url "https://github.com/khoshekh-dj/trackdeck/releases/download/trackdeck-v#{version}/TrackDeck-#{version}-macOS12-Intel.dmg",
         verified: "github.com/khoshekh-dj/trackdeck/"
   end
   on_sequoia :or_newer do
     on_arm do
-      sha256 "7e56a99db9d1f6bb95db2e199e2aa801f74a1b3ef1f6aaba4c5c10bb0a938bd8"
+      sha256 "099fea3fc86c44b1097cda1ddcc5eedc04755eb2ee7b80b85f4637a0e568b70a"
 
       url "https://github.com/khoshekh-dj/trackdeck/releases/download/trackdeck-v#{version}/TrackDeck-#{version}-macOS-AppleSilicon.dmg",
           verified: "github.com/khoshekh-dj/trackdeck/"
     end
     on_intel do
-      sha256 "49cb048afabee7f451bd5be2196bcf0143569f4f7821f1b83c049d40c4c31607"
+      sha256 "e0cc3a2aa0244e988afa6cda0ee63e8ee2ccf6904daa2154bfe36f68b4d13890"
 
       url "https://github.com/khoshekh-dj/trackdeck/releases/download/trackdeck-v#{version}/TrackDeck-#{version}-macOS12-Intel.dmg",
           verified: "github.com/khoshekh-dj/trackdeck/"
