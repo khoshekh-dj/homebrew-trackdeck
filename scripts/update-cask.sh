@@ -6,11 +6,13 @@ set -euo pipefail
 repo=khoshekh-dj/trackdeck
 version=${1:-$(gh release view -R ${repo} --json tagName -q .tagName | sed 's/^trackdeck-v//')}
 tag=trackdeck-v$version
-# The latest release may lack a Mac build (1.3.2 and older had no macOS 12
-# .dmg): leave the cask as it is then. A version given by hand must have all.
+# The latest release may lack a Mac build while it's still being built: leave
+# the cask as it is then. A version given by hand must have both.
+# From 1.3.5 there's no macOS 15 Intel build: the macOS 12 build serves every
+# Intel Mac (and Apple Silicon Macs before macOS 15, under Rosetta 2).
 if [[ -z ${1:-} ]]; then
     assets=$(gh release view "$tag" -R ${repo} --json assets -q '.assets[].name')
-    for f in macOS-AppleSilicon macOS-Intel macOS12-Intel; do
+    for f in macOS-AppleSilicon macOS12-Intel; do
         if ! grep -qx "TrackDeck-$version-$f.dmg.sha256" <<<"$assets"; then
             echo "::notice::$tag has no $f .dmg yet: cask left as it is"
             exit 0
@@ -21,9 +23,8 @@ sum() {
     gh release download "$tag" -R ${repo} -p "TrackDeck-$version-$1.dmg.sha256" -O - | awk '{print $1}'
 }
 arm=$(sum macOS-AppleSilicon)
-intel=$(sum macOS-Intel)
 old=$(sum macOS12-Intel)
-for s in "$arm" "$intel" "$old"; do
+for s in "$arm" "$old"; do
     [[ $s =~ ^[0-9a-f]{64}$ ]] || { echo "bad checksum in $tag: '$s'" >&2; exit 1; }
 done
 cd "$(dirname "$0")/.."
@@ -31,8 +32,8 @@ cat > Casks/trackdeck.rb <<CASK
 cask "trackdeck" do
   version "${version}"
 
-  # Apple Silicon and Intel builds need macOS 15; older Macs get the macOS 12
-  # Intel build (on Apple Silicon it runs under Rosetta 2).
+  # The Apple Silicon build needs macOS 15. Intel Macs, and Apple Silicon Macs
+  # on older macOS (under Rosetta 2), get the Intel build for macOS 12 and newer.
   on_sonoma :or_older do
     sha256 "$old"
 
@@ -47,15 +48,15 @@ cask "trackdeck" do
           verified: "github.com/khoshekh-dj/trackdeck/"
     end
     on_intel do
-      sha256 "$intel"
+      sha256 "$old"
 
-      url "https://github.com/khoshekh-dj/trackdeck/releases/download/trackdeck-v#{version}/TrackDeck-#{version}-macOS-Intel.dmg",
+      url "https://github.com/khoshekh-dj/trackdeck/releases/download/trackdeck-v#{version}/TrackDeck-#{version}-macOS12-Intel.dmg",
           verified: "github.com/khoshekh-dj/trackdeck/"
     end
   end
 
   name "TrackDeck"
-  desc "Music player for DJs with an RGB waveform, spectrum visualiser and BPM detection"
+  desc "Music player for previewing tracks, with BPM, key and loudness analysis"
   homepage "https://khoshekh-dj.github.io/trackdeck/"
 
   livecheck do
