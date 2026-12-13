@@ -1,31 +1,31 @@
 cask "trackdeck" do
-  version "1.3.4"
+  version "1.3.5"
 
-  # Apple Silicon and Intel builds need macOS 15; older Macs get the macOS 12
-  # Intel build (on Apple Silicon it runs under Rosetta 2).
+  # The Apple Silicon build needs macOS 15. Intel Macs, and Apple Silicon Macs
+  # on older macOS (under Rosetta 2), get the Intel build for macOS 12 and newer.
   on_sonoma :or_older do
-    sha256 "3e4f7898c5673159c4d6178b4904d0b2a88dc84c63054a16a93b35d852ae3af1"
+    sha256 "49cb048afabee7f451bd5be2196bcf0143569f4f7821f1b83c049d40c4c31607"
 
     url "https://github.com/khoshekh-dj/trackdeck/releases/download/trackdeck-v#{version}/TrackDeck-#{version}-macOS12-Intel.dmg",
         verified: "github.com/khoshekh-dj/trackdeck/"
   end
   on_sequoia :or_newer do
     on_arm do
-      sha256 "5d804ac4b035838fcf2fffb4dae6530e36b35ce27cbb139ad1b9032b4594d37a"
+      sha256 "7e56a99db9d1f6bb95db2e199e2aa801f74a1b3ef1f6aaba4c5c10bb0a938bd8"
 
       url "https://github.com/khoshekh-dj/trackdeck/releases/download/trackdeck-v#{version}/TrackDeck-#{version}-macOS-AppleSilicon.dmg",
           verified: "github.com/khoshekh-dj/trackdeck/"
     end
     on_intel do
-      sha256 "00bf49d1c4f8f5099635ada238f3b142fc165ff8017891c9406969b3f5c6f45c"
+      sha256 "49cb048afabee7f451bd5be2196bcf0143569f4f7821f1b83c049d40c4c31607"
 
-      url "https://github.com/khoshekh-dj/trackdeck/releases/download/trackdeck-v#{version}/TrackDeck-#{version}-macOS-Intel.dmg",
+      url "https://github.com/khoshekh-dj/trackdeck/releases/download/trackdeck-v#{version}/TrackDeck-#{version}-macOS12-Intel.dmg",
           verified: "github.com/khoshekh-dj/trackdeck/"
     end
   end
 
   name "TrackDeck"
-  desc "Music player for DJs with an RGB waveform, spectrum visualiser and BPM detection"
+  desc "Music player for previewing tracks, with BPM, key and loudness analysis"
   homepage "https://khoshekh-dj.github.io/trackdeck/"
 
   livecheck do
